@@ -2,8 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import type { Shot } from '@/lib/algosuite-screenshots';
+import { SuiteHero, SuiteScreen } from '@/components/website/algosuite-showcase';
 import {
-    ArrowDown,
     ArrowRight,
     ArrowUpRight,
     ArrowLeftRight,
@@ -103,27 +104,6 @@ const workflow = [
     },
 ];
 
-const industries = [
-    {
-        icon: ShoppingBag,
-        title: 'Retail & distribution',
-        text: 'Bring purchasing, stock, customer orders, and invoicing into a connected working day.',
-        detail: 'Stock visibility · Orders · Purchasing',
-    },
-    {
-        icon: Factory,
-        title: 'Manufacturing',
-        text: 'Explore how material records, purchasing, and operational planning can work together.',
-        detail: 'Materials · Suppliers · Planning',
-    },
-    {
-        icon: Users,
-        title: 'Service businesses',
-        text: 'Keep customers, team records, everyday tasks, and financial administration in the same place.',
-        detail: 'Customers · People · Finance',
-    },
-];
-
 const rollout = [
     {
         title: 'Understand your business',
@@ -145,61 +125,15 @@ const rollout = [
 
 const questions = [
     {
-        question: 'Is AlgoSuite available today?',
-        answer: "Yes, AlgoSuite is now available! You can set up your own Cloud ERP in just a few simple steps.Create your UnityAlgo account, choose a plan that best fits your business requirements, and launch your Cloud ERP with a single click. The entire setup process takes approximately 15–20 minutes, and your ERP will be ready to use!",
-    },
-    {
-        question: 'Which business functions are planned?',
-        answer: 'The planned scope covers procurement, selling with POS and detailed invoicing, CRM, accounting, stock, manufacturing, projects, quality, support, and people and HR. Final features and availability will be confirmed as development progresses.',
+        question: 'Where should our team start?',
+        answer: 'Choose a transaction you handle every day, such as a counter sale or a warehouse transfer. Walk through it with the people who enter, fulfil and reconcile it to identify the modules your team needs.',
     },
     {
         question: 'Can we discuss our existing software and data?',
         answer: 'Yes. Tell us which tools you use, what data you need to preserve, and which systems must stay connected. Migration and integration requirements need to be reviewed individually before a scope or commitment is agreed.',
     },
-    {
-        question: 'How much will AlgoSuite cost?',
-        answer: 'See the pricing section for current plans, seat limits, and included features. Contact our team to discuss custom requirements or implementation support.',
-    },
-    {
-        question: 'What if we need a solution before AlgoSuite launches?',
-        answer: 'UnityAlgo also provides tailored software development and ERP implementation services. We can discuss your current requirements and whether an existing solution or a custom build is a suitable next step.',
-    },
 ];
 
-const screenshots = {
-    workspace: {
-        src: '/images/algosuite/workspace.png',
-        width: 1464,
-        height: 866,
-        alt: 'AlgoSuite home workspace with accounting, stock, CRM, and data import shortcuts',
-    },
-    finance: {
-        src: '/images/algosuite/finance.png',
-        width: 1078,
-        height: 837,
-        alt: 'AlgoSuite Accounts Dashboard showing bills, incoming and outgoing payments, profit and loss, and invoice trends',
-    },
-    inventory: {
-        src: '/images/algosuite/inventory.png',
-        width: 1085,
-        height: 749,
-        alt: 'AlgoSuite Stock Dashboard showing active items, warehouses, stock valuation, purchase receipts, and delivery trends',
-    },
-    selling: {
-        src: '/images/algosuite/selling.png',
-        width: 1612,
-        height: 1010,
-        alt: 'Item catalogue with mobile phone images, product names, item codes, and filters',
-    },
-    people: {
-        src: '/images/algosuite/people-hr.png',
-        width: 1611,
-        height: 945,
-        alt: 'AlgoSuite Recruitment Dashboard showing applicants, acceptance rate, time to fill, applicant sources, and application status',
-    },
-};
-
-type Shot = keyof typeof screenshots;
 type Feature = { icon: LucideIcon; title: string; text: string };
 type Area = {
     id: string;
@@ -334,7 +268,7 @@ const areas: Area[] = [
     },
     {
         id: 'orders',
-        shot: 'selling',
+        shot: 'salesDashboard',
         label: 'Order management',
         icon: ShoppingBag,
         title: 'From quotation to delivered order without retyping.',
@@ -424,7 +358,7 @@ const areas: Area[] = [
         id: 'selling',
         label: 'Selling',
         icon: ShoppingBag,
-        shot: 'selling',
+        shot: 'pos',
         title: 'Connect every sale, from checkout to payment.',
         description:
             'Manage counter sales and customer orders in one selling workspace. Bring POS checkout, detailed invoices, and payment tracking together with the stock and accounting records your team already uses.',
@@ -470,111 +404,42 @@ const areas: Area[] = [
     },
 ];
 
-function WorkspacePreview({ shot, sidebar = false }: { shot: Shot; sidebar?: boolean }) {
-    const screenshot = screenshots[shot];
-    return (
-        <a
-            href={screenshot.src}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open full-size image: ${screenshot.alt}`}
-            className="group block overflow-hidden rounded-lg border border-border bg-card shadow-xl shadow-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-            <Image
-                src={screenshot.src}
-                alt={screenshot.alt}
-                width={screenshot.width}
-                height={screenshot.height}
-                priority={sidebar}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="h-auto w-full transition-opacity group-hover:opacity-90"
-            />
-        </a>
-    );
-}
 const eyebrow = 'text-sm font-medium text-primary';
 const heading =
-    'mt-4 text-3xl font-semibold leading-tight tracking-tight md:text-5xl';
+    'suite-heading';
 const container = 'site-container';
 const section = 'site-section';
 
-export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
+export const MainContent = ({ children }: { children: React.ReactNode }) => (
     <main>
-        <section
-            id="overview"
-            className="scroll-mt-24 bg-muted px-4 pb-16 pt-32 md:px-6 md:pb-20 md:pt-40"
-        >
-            <div className={container}>
-                {}
-                <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.08fr] lg:gap-16">
-                    <div>
-                        {}
-                        {/* <h1 className="max-w-xl text-4xl leading-none tracking-tighter sm:text-6xl xl:text-7xl"> */}
-                        <h1 className="font-display text-display leading-none tracking-tighter [word-spacing:0.08em]">
-                            Your whole business.
-                            <br />
-                            <span className="text-primary">
-                                Working together.
-                            </span>
-                        </h1>
-                        <p className="mt-7 max-w-lg text-sm leading-relaxed text-foreground/70">
-                            AlgoSuite is business software we are building at
-                            UnityAlgo. Orders, stock, invoices, and your team&apos;s
-                            records live in one system, so nobody retypes
-                            anything.
-                        </p>
-                        <div className="mt-8 flex flex-wrap gap-3">
-                            <Button asChild size="sm" className="py-2 px-6">
-                                <Link href="/register" className='text-sm'>
-                                    Get Now{' '}
-                                    <ArrowUpRight className="size-4" />
-                                </Link>
-                            </Button>
-                            <Button
-                                asChild
-                                variant="outline"
-                                size="sm"
-                                className="py-2 px-6"
-                            >
-                                <Link href="#modules" className='text-sm'>
-                                    See the modules{' '}
-                                    <ArrowDown className="size-4" />
-                                </Link>
-                            </Button>
-                        </div>
-                        <p className="mt-5 text-sm text-muted-foreground">
-                            AlgoSuite is still in development. Talk to us and
-                            we will tell you honestly where it stands.
-                        </p>
-                    </div>
-                    <div className="min-w-0">
-                        <WorkspacePreview shot="workspace" sidebar />
-                        <p className="mt-4 text-xs text-muted-foreground">
-                            The AlgoSuite home workspace, from a preview build.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <SuiteHero
+            context={<p className="suite-kicker">AlgoSuite ERP by UnityAlgo</p>}
+            title="One ERP for sales, stock"
+            accent="and finance."
+            description="Open your retail counter, check a warehouse balance or follow a payment from one desktop. Choose your industry to see the modules, reports and records behind a working day."
+            primary={{ href: '#industries', label: 'Explore industries' }}
+            secondary={{ href: '/register', label: 'Create an account' }}
+            shot="desktop"
+            screenLabel="Desktop"
+        />
 
         <nav
             aria-label="AlgoSuite page sections"
             className="border-y border-border px-4 md:px-6"
         >
             <div
-                className={`${container} flex items-center gap-gap-lg overflow-x-auto py-5 text-sm`}
+                className={`${container} flex items-center gap-gap-lg overflow-x-auto py-3 text-sm`}
             >
                 <span className="hidden shrink-0 border-r border-border pr-8 font-semibold sm:block">
                     AlgoSuite
                 </span>
                 {[
                     ['Overview', 'overview'],
+                    ['Industries', 'industries'],
                     ['What is ERP', 'what-is-erp'],
                     ['Modules', 'modules'],
-                    ['Pricing', 'pricing'],
                     ['By role', 'roles'],
                     ['How it connects', 'workflow'],
-                    ['Industries', 'industries'],
                     ['Implementation', 'implementation'],
                     ['FAQs', 'faqs'],
                 ].map(([label, id]) => (
@@ -589,9 +454,11 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
             </div>
         </nav>
 
+        {children}
+
         <section id="what-is-erp" className={section}>
             <div className={container}>
-                <div className="grid gap-10 md:grid-cols-[0.65fr_1fr]">
+                <div className="grid gap-6 md:grid-cols-[0.65fr_1fr]">
                     <h2 className="text-3xl leading-tight tracking-tight md:text-4xl">
                         What an ERP actually changes
                     </h2>
@@ -602,9 +469,9 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
                             share one database instead of each keeping their
                             own. Here is what that looks like day to day.
                         </p>
-                        <dl className="mt-10 divide-y divide-border border-y border-border">
+                        <dl className="mt-6 divide-y divide-border border-y border-border">
                             {comparison.map(([topic, before, after]) => (
-                                <div key={topic} className="grid gap-2 py-6 sm:grid-cols-[calc(var(--spacing)*40)_1fr_1fr] sm:gap-gap-xl">
+                                <div key={topic} className="grid gap-2 py-4 sm:grid-cols-[calc(var(--spacing)*40)_1fr_1fr] sm:gap-gap-xl">
                                     <dt className="font-semibold">{topic}</dt>
                                     <dd className="text-sm leading-7 text-muted-foreground">Today: {before}</dd>
                                     <dd className="text-sm leading-7 text-foreground">With AlgoSuite: {after}</dd>
@@ -632,7 +499,7 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
                         </p>
                     </div>
                 </div>
-                <div className="mt-14 grid gap-gap-xl border-t border-border pt-8 md:grid-cols-3">
+                <div className="mt-7 grid gap-gap-xl border-t border-border pt-8 md:grid-cols-3">
                     {[
                         [
                             'One record, many teams',
@@ -662,37 +529,36 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
 
         <section id="modules" className={`${section} bg-muted`}>
             <div className={container}>
-                <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+                <div className="mb-6 flex flex-col justify-between gap-5 md:flex-row md:items-end">
                     <div>
-                        <h2 className={heading}>Modules we provide.</h2>
+                        <h2 className={heading}>AlgoSuite ERP modules</h2>
                     </div>
                     <p className="max-w-sm text-sm leading-6 text-foreground/70">
-                        Pick the part of the business you care about most. Scope
-                        and availability are not final.
+                        Explore the records and tasks each module covers. Contact UnityAlgo to confirm the scope for your rollout.
                     </p>
                 </div>
-                <div className="mb-12 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mb-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
                     {plannedModules.map((module) => (
                         <a
                             key={module.name}
                             href="#contact"
-                            className="group flex flex-col rounded-sm border border-border bg-card p-7 transition-colors hover:border-input hover:bg-muted active:border-muted-foreground active:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                            className="group flex flex-col bg-card p-5 transition-colors hover:border-input hover:bg-muted active:border-muted-foreground active:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                         >
                             <module.icon className="size-7 text-foreground/70" />
-                            <h3 className="mt-6 text-xl tracking-tight group-active:text-foreground">{module.name}</h3>
+                            <h3 className="mt-3 text-xl tracking-tight group-active:text-foreground">{module.name}</h3>
                             <p className="mt-4 flex-1 text-sm leading-7 text-foreground/70">{module.text}</p>
                             <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground/80 group-hover:text-foreground">Ask about {module.name} <ArrowUpRight className="size-4" /></span>
                         </a>
                     ))}
-                    <div className="flex flex-col justify-center rounded-sm border border-border bg-secondary p-7">
+                    <div className="flex flex-col justify-center rounded-sm border border-border bg-secondary p-5">
                         <ClipboardList className="size-7 text-foreground/70" />
-                        <h3 className="mt-6 text-xl ">Planned around your team</h3>
+                        <h3 className="mt-3 text-xl ">Planned around your team</h3>
                         <p className="mt-4 text-sm leading-7 text-foreground/70">People &amp; HR is also part of the planned suite. Final module scope and availability will be confirmed as development progresses.</p>
                     </div>
                 </div>
                 <div className="mb-8 max-w-2xl">
                     <h3 className="text-3xl tracking-tight md:text-4xl">Features by area of the business</h3>
-                    <p className="mt-4 text-base leading-7 text-foreground/70">Choose an area to see what we are planning to cover. Screenshots come from preview builds and may change.</p>
+                    <p className="mt-4 text-base leading-7 text-foreground/70">Choose a business function to explore its workflows and see the relevant AlgoSuite screen.</p>
                 </div>
                 <Tabs defaultValue="accounting" orientation="vertical" className="gap-gap-sm lg:grid lg:grid-cols-[var(--panel-w)_1fr] lg:gap-8">
                     <TabsList
@@ -737,14 +603,14 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
                                     </div>
                                     {area.shot && (
                                         <div className="min-w-0">
-                                            <WorkspacePreview shot={area.shot} />
+                                            <SuiteScreen shot={area.shot} label={area.label} />
                                             <p className="mt-3 text-xs leading-6 text-muted-foreground">
-                                                From a preview build. Select to enlarge.
+                                                Select the screenshot to open it at full size.
                                             </p>
                                         </div>
                                     )}
                                 </div>
-                                <div className="mt-10 grid gap-x-gap-xl gap-y-9 border-t border-border pt-9 sm:grid-cols-2">
+                                <div className="mt-6 grid gap-x-gap-xl gap-y-5 border-t border-border pt-5 sm:grid-cols-2">
                                     {area.items.map((item) => (
                                         <article key={item.title}>
                                             <item.icon className="size-6 text-foreground/70" />
@@ -753,7 +619,7 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
                                         </article>
                                     ))}
                                 </div>
-                                <div className="mt-10 border-l-2 border-primary bg-card p-6">
+                                <div className="mt-6 border-l-2 border-primary bg-card p-6">
                                     <h4 className="">{area.callout.title}</h4>
                                     <p className="mt-2 max-w-3xl text-sm leading-7 text-foreground/70">{area.callout.text}</p>
                                 </div>
@@ -766,13 +632,13 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
 
         <section id="roles" className={section}>
             <div className={container}>
-                <div className="grid gap-10 md:grid-cols-[0.65fr_1fr]">
+                <div className="grid gap-6 md:grid-cols-[0.65fr_1fr]">
                     <h2 className="text-3xl leading-tight tracking-tight md:text-4xl">
                         What it means for your role
                     </h2>
                     <dl className="divide-y divide-border border-y border-border">
                         {roles.map(([role, text]) => (
-                            <div key={role} className="grid gap-2 py-6 sm:grid-cols-[calc(var(--spacing)*48)_1fr] sm:gap-gap-xl">
+                            <div key={role} className="grid gap-2 py-4 sm:grid-cols-[calc(var(--spacing)*48)_1fr] sm:gap-gap-xl">
                                 <dt className="font-semibold">{role}</dt>
                                 <dd className="text-sm leading-7 text-foreground/70">{text}</dd>
                             </div>
@@ -782,7 +648,7 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
             </div>
         </section>
 
-        <section id="workflow" className={`${section} bg-primary text-primary-foreground`}>
+        <section id="workflow" className={`${section} bg-secondary text-foreground`}>
             <div className={container}>
                 <div className="grid gap-gap-lg md:grid-cols-2">
                     <div>
@@ -791,84 +657,49 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
                             <br />through the company
                         </h2>
                     </div>
-                    <p className="max-w-lg self-end text-base leading-7 text-primary-foreground/80">
+                    <p className="max-w-lg self-end text-base leading-7 text-foreground/80">
                         This is the everyday workflow we are designing around.
                         Each team does its part, and the order details travel
                         with the work.
                     </p>
                 </div>
-                <ol className="mt-14 grid md:grid-cols-4">
+                <ol className="mt-7 grid md:grid-cols-4">
                     {workflow.map((step, index) => (
                         <li
                             key={step.label}
-                            className="relative border-t border-primary-foreground/20 py-8 pr-6 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0"
+                            className="relative border-t border-foreground/20 py-5 pr-6 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0"
                         >
                             <div className="flex justify-between">
-                                <step.icon className="size-6 text-primary-foreground/80" />
-                                <span className="font-mono text-xs text-primary-foreground/80">
+                                <step.icon className="size-6 text-foreground/80" />
+                                <span className="font-mono text-xs text-foreground/80">
                                     0{index + 1}
                                 </span>
                             </div>
-                            <p className="mt-8 text-sm text-primary-foreground/80">
+                            <p className="mt-8 text-sm text-foreground/80">
                                 {step.label}
                             </p>
                             <h3 className="mt-3 text-xl ">
                                 {step.title}
                             </h3>
-                            <p className="mt-3 text-sm leading-7 text-primary-foreground/80">
+                            <p className="mt-3 text-sm leading-7 text-foreground/80">
                                 {step.text}
                             </p>
                             {index < 3 && (
-                                <ArrowRight className="absolute -right-3 top-12 hidden size-5 bg-primary text-muted-foreground/50 md:block" />
+                                <ArrowRight className="absolute -right-3 top-12 hidden size-5 bg-secondary text-muted-foreground/50 md:block" />
                             )}
                         </li>
                     ))}
                 </ol>
-                <p className="border-t border-primary-foreground/20 pt-6 text-sm leading-6 text-primary-foreground/80">
+                <p className="border-t border-foreground/20 pt-6 text-sm leading-6 text-foreground/80">
                     The aim is simple: anyone can see where an order is, from the
                     first call to the final payment.
                 </p>
             </div>
         </section>
 
-        <section id="industries" className={section}>
-            <div className={container}>
-                <h2 className={`${heading} max-w-2xl`}>
-                    Who it is for
-                </h2>
-                <p className="mt-5 max-w-2xl text-base leading-7 text-foreground/70">
-                    These are the kinds of business we are shaping AlgoSuite
-                    around. If yours is different, tell us.
-                </p>
-                <div className="mt-12 grid gap-2 md:grid-cols-3">
-                    {industries.map((industry) => (
-                        <article
-                            key={industry.title}
-                            className="flex flex-col border rounded-sm border-border p-4 transition-colors hover:border-input hover:bg-muted focus-within:border-input focus-within:bg-muted"
-                        >
-                            <industry.icon className="size-7 text-foreground/70" />
-                            <h3 className="mt-7 text-2xl tracking-tight">
-                                {industry.title}
-                            </h3>
-                            <p className="mt-4 flex-1 text-sm leading-7 text-foreground/70">
-                                {industry.text}
-                            </p>
-                            <a
-                                href="#contact"
-                                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-foreground/80 hover:text-foreground active:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                            >
-                                Talk about your business{' '}
-                                <ArrowUpRight className="size-4" />
-                            </a>
-                        </article>
-                    ))}
-                </div>
-            </div>
-        </section>
-
         <section className="border-y border-border bg-muted">
             <div className="mx-auto grid max-w-site lg:grid-cols-2">
-                <div className="relative min-h-72 lg:min-h-115">
+                <div className="relative min-h-72 lg:min-h-80">
                     <Image
                         src="/images/services/software-development.jpg"
                         alt="A software team collaborating around a table of laptops"
@@ -877,7 +708,7 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
                         className="object-cover"
                     />
                 </div>
-                <div className="px-6 py-12 md:p-14 lg:p-16">
+                <div className="px-6 py-12 md:p-8 lg:p-10">
                     <h2 className="text-3xl tracking-tight md:text-4xl">
                         We build business software for a living
                     </h2>
@@ -916,7 +747,7 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
                         screen they use. This is the order we would suggest.
                     </p>
                 </div>
-                <div className="mt-12 grid gap-gap-xl sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-7 grid gap-gap-xl sm:grid-cols-2 lg:grid-cols-4">
                     {rollout.map((step, index) => (
                         <div
                             key={step.title}
@@ -925,7 +756,7 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
                             <span className="font-mono text-sm text-primary">
                                 0{index + 1}
                             </span>
-                            <h3 className="mt-6 text-xl ">
+                            <h3 className="mt-3 text-xl ">
                                 {step.title}
                             </h3>
                             <p className="mt-3 text-sm leading-7 text-foreground/70">
@@ -934,7 +765,7 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
                         </div>
                     ))}
                 </div>
-                <div className="mt-12 flex flex-col justify-between gap-gap border-l-2 border-primary bg-muted p-6 sm:flex-row sm:items-center">
+                <div className="mt-7 flex flex-col justify-between gap-gap border-l-2 border-primary bg-muted p-6 sm:flex-row sm:items-center">
                     <p className="text-sm leading-6 text-foreground/70">
                         Need something sooner? We also work on custom software
                         and ERP implementations.
@@ -949,11 +780,9 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
             </div>
         </section>
 
-        {pricing}
-
         <section id="faqs" className={`${section} border-t border-border`}>
             <div
-                className={`${container} grid gap-10 lg:grid-cols-[0.7fr_1fr]`}
+                className={`${container} grid gap-6 lg:grid-cols-[0.7fr_1fr]`}
             >
                 <div>
                     <h2 className="text-3xl tracking-tight md:text-4xl">
@@ -968,7 +797,7 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
                             value={`question-${index}`}
                             className="border-border"
                         >
-                            <AccordionTrigger className="py-6 pr-2 text-base">
+                            <AccordionTrigger className="py-4 pr-2 text-base">
                                 {item.question}
                             </AccordionTrigger>
                             <AccordionContent className="max-w-2xl pb-6 text-sm leading-7 text-foreground/70">
@@ -982,7 +811,7 @@ export const MainContent = ({ pricing }: { pricing?: React.ReactNode }) => (
 
         <section id="contact" className={`${section} bg-secondary`}>
             <div
-                className={`${container} grid gap-10 md:grid-cols-[1fr_0.7fr] md:items-center`}
+                className={`${container} grid gap-6 md:grid-cols-[1fr_0.7fr] md:items-center`}
             >
                 <div>
                     <h2 className="max-w-2xl text-4xl leading-tight tracking-tight md:text-5xl">

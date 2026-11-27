@@ -1,9 +1,7 @@
-import React from 'react';
-import Script from 'next/script';
 import { Header, Footer } from '@/components/layouts';
 import { generateBreadcrumbJsonLd, generatePageMetadata } from '@/lib/metadata';
 import { MainContent } from './client';
-import { PlansSection } from '@/components/website/plans-section';
+import { AlgoSuiteIndustries } from '@/components/website/algosuite-industries';
 
 const breadcrumbs = generateBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
@@ -11,9 +9,9 @@ const breadcrumbs = generateBreadcrumbJsonLd([
 ]);
 
 export const metadata = generatePageMetadata({
-    title: 'AlgoSuite | Connected Business Management',
+    title: 'AlgoSuite ERP Software | Sales, Inventory and Accounting',
     description:
-        'Explore AlgoSuite, a connected business management platform in development by UnityAlgo. Discover planned finance, inventory, CRM, HR, and operations workflows.',
+        'Explore AlgoSuite ERP by UnityAlgo. See how sales, inventory and accounting connect across retail, logistics, manufacturing, wholesale distribution and financial services.',
     keywords: [
         'AlgoSuite',
         'ERP Software',
@@ -27,13 +25,15 @@ export const metadata = generatePageMetadata({
 const Page = () => {
     return (
         <div className="bg-background text-foreground min-h-screen overflow-hidden">
-            <Script
+            <script
                 id="algosuite-breadcrumbs"
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
             />
-            <Header />
-            <MainContent pricing={<PlansSection productSlug="algosuite" />} />
+            <div className="suite-marketing">
+                <Header />
+                <MainContent><AlgoSuiteIndustries /></MainContent>
+            </div>
             <Footer />
         </div>
     );

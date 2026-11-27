@@ -7,12 +7,14 @@ import { TextAlignJustify, X as CloseIcon, ChevronDown, ArrowRight } from 'lucid
 import { create } from 'zustand';
 
 import { Button } from '@/components/ui/button';
+import { SiteThemeToggle } from '@/components/layouts/site-theme-toggle';
 import { Logo } from '@/components/Logo';
 import {
   NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger,
   NavigationMenuContent, NavigationMenuLink, navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import { cn } from '@/utils';
+import { algoSuitePath, industries, industryPath } from '@/lib/algosuite-industries';
 
 const serviceLinks = [
   { name: 'Tailored Software Development', href: '/services/digital-product-engineering', desc: 'Bespoke systems built around how your business already works.' },
@@ -22,7 +24,7 @@ const serviceLinks = [
 ];
 
 const productLinks = [
-  { name: 'AlgoSuite', href: '/products/algosuite', desc: 'Our ERP platform — accounting, HR, inventory and CRM.', status: null },
+  { name: 'AlgoSuite', href: algoSuitePath, desc: 'ERP for sales, stock, accounting and people.' },
 ];
 
 const navLinks = [
@@ -57,20 +59,32 @@ const DesktopNav = ({ isScrolled }: { isScrolled: boolean }) => (
       <NavigationMenuItem>
         <NavigationMenuTrigger>Products</NavigationMenuTrigger>
         <NavigationMenuContent>
-          <ul className="grid w-104 gap-1 p-2">
-            {productLinks.map((link) => (
-              <li key={link.name}>
-                <NavigationMenuLink asChild>
-                  <Link href={link.href}>
-                    <span className="flex items-center gap-2 font-medium text-foreground">
-                      {link.name}
-                    </span>
-                    <span className="text-xs leading-snug text-muted-foreground">{link.desc}</span>
-                  </Link>
-                </NavigationMenuLink>
-              </li>
-            ))}
-          </ul>
+          <div className="grid w-104 grid-cols-2 gap-2 p-2">
+            <ul>
+              {productLinks.map((link) => (
+                <li key={link.name}>
+                  <NavigationMenuLink asChild>
+                    <Link href={link.href}>
+                      <span className="flex items-center gap-2 font-medium text-foreground">
+                        {link.name}
+                      </span>
+                      <span className="text-xs leading-snug text-muted-foreground">{link.desc}</span>
+                    </Link>
+                  </NavigationMenuLink>
+                </li>
+              ))}
+            </ul>
+            <div className="border-l border-border pl-2">
+              <p className="px-2 pb-1 pt-2 text-xs font-semibold uppercase tracking-eyebrow text-muted-foreground">Industry</p>
+              <ul aria-label="AlgoSuite industries">
+                {industries.map(({ slug, name }) => (
+                  <li key={slug}>
+                    <NavigationMenuLink asChild><Link href={industryPath(slug)}>{name}</Link></NavigationMenuLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </NavigationMenuContent>
       </NavigationMenuItem>
 
@@ -146,28 +160,23 @@ export function Header() {
             <div className='hidden md:block'>
               <DesktopNav isScrolled={isScrolled} />
             </div>
-            <div className="hidden md:flex items-center gap-4">
-              <Link href="/login">
-                { }
-                <Button className="w-full px-4" size="sm">
-                  Log in
-                </Button>
-              </Link>
-              <Link href="/register">
-                { }
-                <Button className="w-full px-4" size="sm" variant="outline">
-                  Sign Up
-                </Button>
-              </Link>
+            <div className="flex items-center gap-1 md:gap-2">
+              <SiteThemeToggle />
+              <Button asChild className="hidden px-4 md:inline-flex" size="sm">
+                <Link href="/login">Log in</Link>
+              </Button>
+              <Button asChild className="hidden px-4 md:inline-flex" size="sm" variant="outline">
+                <Link href="/register">Sign Up</Link>
+              </Button>
+              <button
+                className="grid size-btn place-items-center text-foreground/70 md:hidden"
+                aria-label={state.mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
+                aria-expanded={state.mobileMenuOpen}
+                onClick={() => state.setMobileMenuOpen(!state.mobileMenuOpen)}
+              >
+                {state.mobileMenuOpen ? <CloseIcon className="stroke-3 size-6" /> : <TextAlignJustify className="stroke-3 size-6" />}
+              </button>
             </div>
-
-
-            <button
-              className="md:hidden p-2 text-foreground/70"
-              onClick={() => state.setMobileMenuOpen(!state.mobileMenuOpen)}
-            >
-              {state.mobileMenuOpen ? <CloseIcon className='stroke-3 size-6' /> : <TextAlignJustify className='stroke-3 size-6' />}
-            </button>
           </div>
         </div>
       </header >
@@ -209,7 +218,14 @@ const MobileMenu = () => {
           </Link>
 
           <MobileNavGroup label="Services" open={servicesOpen} onToggle={() => setServicesOpen((open) => !open)} links={serviceLinks} onNavigate={closeMenu} />
-          <MobileNavGroup label="Products" open={productsOpen} onToggle={() => setProductsOpen((open) => !open)} links={productLinks} onNavigate={closeMenu} />
+          <MobileNavGroup label="Products" open={productsOpen} onToggle={() => setProductsOpen((open) => !open)} links={productLinks} onNavigate={closeMenu}>
+            <p className="border-t border-border px-3 pt-3 text-xs font-semibold uppercase tracking-eyebrow text-muted-foreground">Industry</p>
+            <ul aria-label="AlgoSuite industries">
+              {industries.map(({ slug, name }) => (
+                <li key={slug}><Link href={industryPath(slug)} onClick={closeMenu} className="block rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-card">{name}</Link></li>
+              ))}
+            </ul>
+          </MobileNavGroup>
 
           <div className="my-5 h-px bg-secondary" />
 
@@ -241,12 +257,14 @@ const MobileNavGroup = ({
   onToggle,
   links,
   onNavigate,
+  children,
 }: {
   label: string;
   open: boolean;
   onToggle: () => void;
   links: { name: string; href: string }[];
   onNavigate: () => void;
+  children?: React.ReactNode;
 }) => (
   <div className="mt-3 rounded-xl border border-border/60 bg-muted/70 overflow-hidden">
     <button type="button" onClick={onToggle} aria-expanded={open} className="w-full flex items-center justify-between px-4 py-3.5 text-left text-base font-semibold text-foreground hover:bg-secondary/70 transition-colors">
@@ -263,6 +281,7 @@ const MobileNavGroup = ({
                 {link.name}
               </Link>
             ))}
+            {children}
           </div>
         </motion.div>
       )}

@@ -13,7 +13,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-primary text-primary-foreground py-12">
+    <footer className="site-footer bg-primary text-primary-foreground py-12">
       <div className="site-container site-gutters">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-gap-xl mb-5">
           {/* Company Info */}
@@ -43,12 +43,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection('#services')}
+                <Link
+                  href="/services"
                   className="text-primary-foreground/80 hover:text-primary-foreground transition-colors cursor-pointer"
                 >
                   Services
-                </button>
+                </Link>
               </li>
               <li>
                 <Link

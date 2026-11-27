@@ -174,7 +174,7 @@ export function HeroSection() {
                         <MagneticButton
                             size="lg"
                             onClick={() => scrollToSection('contact')}
-                            className="h-12 rounded-lg bg-primary px-7 text-primary-foreground shadow-lg shadow-foreground/15 hover:bg-primary/90"
+                            className="rounded-lg bg-primary px-4 text-primary-foreground shadow-lg shadow-foreground/15 hover:bg-primary/90"
                         >
                             Start a project <ArrowRight className="ml-1 size-4" />
                         </MagneticButton>
@@ -182,10 +182,10 @@ export function HeroSection() {
                         <Button
                             variant="outline"
                             size="lg"
-                            onClick={() => scrollToSection('services')}
-                            className="h-12 rounded-lg border-input bg-card/60 px-7 backdrop-blur-sm transition-all hover:border-input hover:bg-card"
+                            onClick={() => scrollToSection('industries')}
+                            className="rounded-lg border-input bg-card/60 px-4 backdrop-blur-sm transition-all hover:border-input hover:bg-card"
                         >
-                            Explore our work
+                            Explore AlgoSuite
                         </Button>
                     </motion.div>
 
@@ -207,14 +207,14 @@ export function HeroSection() {
 
                     <motion.button
                         type="button"
-                        onClick={() => scrollToSection('services')}
+                        onClick={() => scrollToSection('industries')}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.6, delay: 1.1 }}
-                        aria-label="Scroll to services"
+                        aria-label="Scroll to AlgoSuite industries"
                         className="group mt-12 hidden items-center gap-3 text-left md:inline-flex lg:mt-16"
                     >
-                        <span className="relative block h-10 w-px overflow-hidden bg-muted-foreground/40">
+                        <span className="relative block h-btn w-px overflow-hidden bg-muted-foreground/40">
                             <span className="absolute inset-x-0 top-0 h-4 animate-scroll-cue bg-logo-primary motion-reduce:animate-none" />
                         </span>
                         <span className="text-xs font-semibold uppercase tracking-eyebrow text-muted-foreground transition-colors group-hover:text-foreground/80">

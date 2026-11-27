@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { eq } from 'drizzle-orm';
 import { db, schema } from '@/lib/db';
+import { industries, industryPath } from '@/lib/algosuite-industries';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.unityalgo.com";
@@ -60,6 +61,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...industries.map(({ slug }) => ({
+      url: `${baseUrl}${industryPath(slug)}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/products/algosuite/pricing`,
       lastModified: new Date(),

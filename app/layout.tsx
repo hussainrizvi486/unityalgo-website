@@ -3,6 +3,8 @@ import { Poppins, Geist } from "next/font/google";
 import Script from "next/script";
 import { cn } from "@/utils";
 
+import { siteThemeScript } from "@/lib/site-theme";
+
 import "./globals.css";
 
 const poppins = Poppins({
@@ -94,8 +96,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth light" >
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: siteThemeScript }} />
         <Script
           id="organization-schema"
           type="application/ld+json"

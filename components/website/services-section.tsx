@@ -131,7 +131,7 @@ export const Services = () => {
                             { name: "Education", icon: GraduationCap },
                             { name: "Real Estate", icon: Building2 },
                             { name: "Automotive", icon: Car },
-                            { name: "Logistics & Supply Chain", icon: Truck },
+                            { name: "Logistics", icon: Truck },
                             { name: "Financial Services", icon: Landmark },
                             { name: "IT & Technology", icon: Cpu },
                             { name: "Professional Services", icon: Briefcase },
