@@ -23,10 +23,10 @@ cd unityalgo-website
 
 ### 2. Install Frontend Dependencies
 
-Install the required Node.js packages.
+Install the required packages with Bun.
 
 ```bash
-npm install
+bun install
 ```
 
 ### 3. Set Up the Python Environment
@@ -82,7 +82,7 @@ Create the development database and configure the connection credentials in the 
 From the frontend project directory, run:
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 **Flask Controller**

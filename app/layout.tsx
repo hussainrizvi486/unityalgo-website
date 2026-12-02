@@ -25,11 +25,11 @@ const baseUrl = "https://www.unityalgo.com"
 export const metadata: Metadata = {
   'metadataBase': new URL(baseUrl),
   'title': {
-    'default': "Software Development Company | ERP Software | UnityAlgo",
+    'default': "AlgoSuite ERP Software | Sales, Stock and Accounting | UnityAlgo",
     'template': "%s | UnityAlgo",
   },
-  'description': "UnityAlgo offers scalable software solutions, ERP implementations, and software engineering to empower your business. Transform your digital presence with us.",
-  'keywords': ["Software Engineering", "Web Development", "Software Development", "ERP", "AlgoSuite", "UnityCommerce", "Karachi", "Digital Transformation", "React", "Next.js", "App Development", "Software", "Web Services", "ERP Pakistan", "Software House", "Software Company"],
+  'description': "AlgoSuite is a cloud ERP from UnityAlgo. Run sales, inventory, purchasing, accounting and people records on one connected system.",
+  'keywords': ["ERP", "ERP Software", "AlgoSuite", "Cloud ERP", "Inventory Management", "Accounting Software", "POS Software", "ERP Pakistan", "Karachi", "UnityAlgo"],
   'authors': [{ name: "UnityAlgo Team" }],
   'creator': "UnityAlgo",
   'publisher': "UnityAlgo",
@@ -43,8 +43,8 @@ export const metadata: Metadata = {
     'locale': "en_US",
     'url': baseUrl,
     'siteName': "UnityAlgo",
-    'title': "Software Development Company | ERP Software | UnityAlgo",
-    'description': "UnityAlgo offers scalable web solutions, ERP implementations, and software engineering to empower your business. Transform your digital presence with us.",
+    'title': "AlgoSuite ERP Software | Sales, Stock and Accounting | UnityAlgo",
+    'description': "AlgoSuite is a cloud ERP from UnityAlgo. Run sales, inventory, purchasing, accounting and people records on one connected system.",
     'images': [
       {
         'url': "https://www.unityalgo.com/logo.png",
@@ -54,8 +54,8 @@ export const metadata: Metadata = {
   },
   'twitter': {
     'card': "summary_large_image",
-    'title': "Software Development Company | ERP Software | UnityAlgo",
-    'description': "We engineer scalable digital ecosystems that drive transformation.",
+    'title': "AlgoSuite ERP Software | Sales, Stock and Accounting | UnityAlgo",
+    'description': "Cloud ERP for sales, stock and accounting.",
     'images': ["https://www.unityalgo.com/logo.png"],
   },
 

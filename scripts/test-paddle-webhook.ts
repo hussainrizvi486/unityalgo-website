@@ -1,5 +1,5 @@
 // SUPERSEDED: written for the first webhook, which applied every event immediately. The webhook now only verifies and
-// records the event; the billing worker applies it from Paddle's canonical data. Use `npm run test:paddle:billing`, which
+// records the event; the billing worker applies it from Paddle's canonical data. Use `bun run test:paddle:billing`, which
 // covers this route (signature, replay window, duplicates) and the worker. Only the signature checks below still hold.
 import 'dotenv/config';
 import { createHmac, randomUUID } from 'node:crypto';

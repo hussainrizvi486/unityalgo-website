@@ -120,7 +120,7 @@ async function main() {
     try {
         await fetch(`${BASE_URL}/`, { signal: AbortSignal.timeout(4000) });
     } catch {
-        console.error(`Cannot reach ${BASE_URL}. Start the server first (npm run dev).`);
+        console.error(`Cannot reach ${BASE_URL}. Start the server first (bun run dev).`);
         process.exit(2);
     }
 

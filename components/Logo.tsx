@@ -13,7 +13,7 @@ export function Logo({ className = "h-12" }: { className?: string }) {
           height='40'
           loading="eager"
         />
-        <div className="font-bold sm:text-2xl font-logo">UnityAlgo</div>
+        <div className="font-bold sm:text-2xl font-poppins">UnityAlgo</div>
       </Link>
     </div>
   );

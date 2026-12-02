@@ -67,7 +67,7 @@ export async function runDatabaseStartupCheck(url = process.env.DATABASE_URL): P
                 .then((result) => result.rows[0].count as number)
                 .catch(() => null);          // the table does not exist yet: nothing has been migrated
             if (applied == null || applied < shipped) {
-                lines.push(`  warning: ${applied ?? 0} of ${shipped} migrations are applied. Run \`npm run db:migrate\`.`);
+                lines.push(`  warning: ${applied ?? 0} of ${shipped} migrations are applied. Run \`bun run db:migrate\`.`);
             }
         }
         return { ok: true, lines };

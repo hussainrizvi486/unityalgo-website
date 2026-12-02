@@ -172,7 +172,7 @@ def need_venv() -> Optional[str]:
 
 
 def need_node_modules() -> Optional[str]:
-    return None if (ROOT / "node_modules").exists() else "node_modules missing: run npm install"
+    return None if (ROOT / "node_modules").exists() else "node_modules missing: run bun install"
 
 
 def need_redis() -> Optional[str]:
@@ -194,7 +194,7 @@ def build_specs(env: Optional[dict] = None) -> "collections.OrderedDict[str, Spe
              skip_if=lambda: ("already running" if port_open(redis_port, "127.0.0.1") else
                               None if is_local(redis_host) and shutil.which("redis-server") else "remote or redis-server not installed"),
              description="Redis for Celery, started only when nothing is listening"),
-        Spec("web", ["npx", "next", "dev", "-p", str(web_port)], ROOT, port=web_port, requires=[need_node_modules],
+        Spec("web", ["bun", "--bun", "next", "dev", "-p", str(web_port)], ROOT, port=web_port, requires=[need_node_modules],
              description="Next.js website and admin"),
         Spec("controller", [py, "-u", "main.py", "serve"], CONTROLLER, port=controller_port, env=controller_env, requires=[need_venv],
              description="Python controller API"),
@@ -204,7 +204,7 @@ def build_specs(env: Optional[dict] = None) -> "collections.OrderedDict[str, Spe
              description="Celery worker: provisioning, backups, installs"),
         Spec("beat", [py, "-u", "main.py", "beat"], CONTROLLER, env=controller_env, requires=[need_venv, need_redis],
              description="Celery scheduler: exactly one may run"),
-        Spec("billing", ["npm", "run", "billing:worker", "--", "--watch"], ROOT, requires=[need_node_modules],
+        Spec("billing", ["bun", "run", "billing:worker", "--", "--watch"], ROOT, requires=[need_node_modules],
              description="Billing worker: applies Paddle events, finishes paid sites"),
     ]
     return collections.OrderedDict((s.name, s) for s in specs)
@@ -663,7 +663,7 @@ def doctor() -> int:
 
     print("Tools")
     report(sys.version_info >= (3, 8), f"Python {sys.version.split()[0]}", "Python 3.8 or newer is needed")
-    for tool, fix in (("node", "install Node.js 20+"), ("npm", "install Node.js (includes npm)")):
+    for tool, fix in (("bun", "install Bun: https://bun.sh"),):
         report(bool(shutil.which(tool)), tool, fix)
     report(shutil.which("redis-server") is not None or port_open(6379) or None, "redis-server (or Redis already running)", "brew install redis")
     report(shutil.which("lsof") is not None or None, "lsof (names whoever holds a busy port)", "")
@@ -701,7 +701,7 @@ def doctor() -> int:
 
 def migrate() -> int:
     env = project_env()
-    steps = [("website (Drizzle)", ["npm", "run", "db:migrate"], ROOT),
+    steps = [("website (Drizzle)", ["bun", "run", "db:migrate"], ROOT),
              ("controller (Alembic)", [str(VENV_PYTHON), "main.py", "migrate"], CONTROLLER)]
     if not VENV_PYTHON.exists():
         print(need_venv())

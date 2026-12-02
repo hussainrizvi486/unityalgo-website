@@ -28,7 +28,7 @@ The legacy `AddOn` catalog (separate from paid app installations) still attaches
 
 ## Database deployment
 
-Apply the committed Drizzle migrations 0008–0014 through the normal deployment migration process (`npm run db:migrate`). They add billing operation/provider records, credit accounts/entries, PAUSED subscription state, provider freshness fields, a trial-conversion outbox, credit redemptions and UTC billing defaults. Do not run schema push against the shared controller database. Migrations were tested against an isolated PostgreSQL instance and applied to the local application database. Deployment environments still require their normal migration step.
+Apply the committed Drizzle migrations 0008–0014 through the normal deployment migration process (`bun run db:migrate`). They add billing operation/provider records, credit accounts/entries, PAUSED subscription state, provider freshness fields, a trial-conversion outbox, credit redemptions and UTC billing defaults. Do not run schema push against the shared controller database. Migrations were tested against an isolated PostgreSQL instance and applied to the local application database. Deployment environments still require their normal migration step.
 
 ## Required worker
 
@@ -36,14 +36,14 @@ Webhook acknowledgment only persists an event. **Deploy the worker with this cha
 
 Choose one scheduler:
 
-- Run `npm run billing:worker` each minute from the deployed application directory, with server environment loaded.
+- Run `bun run billing:worker` each minute from the deployed application directory, with server environment loaded.
 - Or send an authenticated POST to `/api/internal/billing` each minute with `Authorization: Bearer <BILLING_WORKER_SECRET>`.
 
 On a systemd server use `deploy/billing-worker.service` and `deploy/billing-worker.timer` (a one-minute timer that POSTs to the endpoint with curl). Set `BILLING_WORKER_SECRET` and `PUBLIC_APP_URL` in the website `.env` first. `PUBLIC_APP_URL` only clears the "No public webhook URL" warning on the status page; the webhook destination itself is configured in Paddle > Developer tools > Notifications.
 
 Use one scheduler; jobs use database locks and are duplicate-safe. The HTTP worker is bounded for hosted execution. Monitor backlog size and increase worker capacity if arrival volume exceeds processing capacity. Credit maintenance releases expired/rejected reservations and removes completed temporary discounts. Failed events/outbox actions stop automatic retries at 20 attempts and require operational investigation; unresolved ownership must never be acknowledged as processed. Retry count alone is not a resolution.
 
-A targeted repair is available as `npm run billing:worker -- sub_<id>`. It reads the canonical subscription and paginates its transactions and adjustments. It also repairs native credit snapshots and queues trial conversion. Schedule `npm run billing:worker -- --reconcile-all` daily. It reconciles known subscriptions and discovers missed initial payments through server-owned customer mappings. A transaction can also be repaired directly with `npm run billing:worker -- txn_<id>`.
+A targeted repair is available as `bun run billing:worker -- sub_<id>`. It reads the canonical subscription and paginates its transactions and adjustments. It also repairs native credit snapshots and queues trial conversion. Schedule `bun run billing:worker -- --reconcile-all` daily. It reconciles known subscriptions and discovers missed initial payments through server-owned customer mappings. A transaction can also be repaired directly with `bun run billing:worker -- txn_<id>`.
 
 ## Paddle setup
 
@@ -64,7 +64,7 @@ Scheduled cancellation retains access until the provider subscription becomes ca
 
 ## Verification
 
-`npm run test:paddle:billing` requires `BILLING_TEST_DATABASE_URL` pointing at an isolated PostgreSQL instance on 127.0.0.1:55439. The runner creates a unique temporary database, applies every committed migration, mocks every Paddle request (unexpected endpoints fail), runs integration checks, then drops that database. Never point this at the application database.
+`bun run test:paddle:billing` requires `BILLING_TEST_DATABASE_URL` pointing at an isolated PostgreSQL instance on 127.0.0.1:55439. The runner creates a unique temporary database, applies every committed migration, mocks every Paddle request (unexpected endpoints fail), runs integration checks, then drops that database. Never point this at the application database.
 
 The isolated suite now includes 43 checks, including ledger concurrency, partial/full-credit purchases, canceled checkouts, credit-funded proration, expired/declined upgrades, renewal allocation/release, and duplicate settlement. Site checks cover encrypted setup ownership, no provisioning before payment, immutable checkout linkage, canonical payment confirmation, duplicate workers, hosting retries, independent site subscriptions, paid resource changes, grace periods, billing suspension recovery, abandoned orders, worker monitoring, and explicit free trials. A non-UTC database timezone regression verifies that fresh operations are not falsely treated as crashed.
 
@@ -78,7 +78,7 @@ The payment action freezes the setup and creates a server-owned Paddle transacti
 
 After confirmation the order becomes READY. The payment page and billing worker can both start provisioning, guarded by a database lock and the controller's stable request key. Failed hosting calls remain queued for retry without charging again. Run the billing worker continuously on its documented schedule so payments can finish provisioning after the browser closes. Hosting capabilities and site name availability are checked before checkout; unavailable hosting blocks payment.
 
-`npm run test:paddle:sandbox:credits` uses the configured sandbox credentials to create isolated test catalog/customer records, preview partial/full credit purchases, create unpaid drafts, and preview prorated/next-renewal discounts where an active USD sandbox subscription is available. It never collects a payment and cancels/archives the test records afterward. Partial/full preview and draft checks, prorated preview, and next-renewal preview have been validated against Paddle's sandbox. Real sandbox browser checkout, full controller provisioning, a $0.98 prorated upgrade, actual resource changes (1 to 2 vCPU, 2 to 4 GB RAM, 10 to 20 GB storage), and cancellation-driven site deactivation have been verified with a disposable site on 2026-10-22. Card authentication, retry timing, portal configuration and live-environment acceptance remain separate checks.
+`bun run test:paddle:sandbox:credits` uses the configured sandbox credentials to create isolated test catalog/customer records, preview partial/full credit purchases, create unpaid drafts, and preview prorated/next-renewal discounts where an active USD sandbox subscription is available. It never collects a payment and cancels/archives the test records afterward. Partial/full preview and draft checks, prorated preview, and next-renewal preview have been validated against Paddle's sandbox. Real sandbox browser checkout, full controller provisioning, a $0.98 prorated upgrade, actual resource changes (1 to 2 vCPU, 2 to 4 GB RAM, 10 to 20 GB storage), and cancellation-driven site deactivation have been verified with a disposable site on 2026-10-22. Card authentication, retry timing, portal configuration and live-environment acceptance remain separate checks.
 
 
 ## Per-site upgrades and lifecycle
@@ -93,13 +93,13 @@ Unpaid site setups can be canceled from the payment page. After 24 hours the wor
 
 ## Local worker and monitoring
 
-`npm run dev:all` now includes the billing worker and passes the root application database configuration to controller processes. Alternatively run `npm run billing:worker -- --watch` continuously (one pass per minute). Pending site transactions and upgrades are reconciled during normal worker runs, so local tests do not require an inbound webhook tunnel. Full reconciliation runs daily to recover missed lifecycle events. Webhooks remain the prompt update mechanism for production renewals, cancellation and overdue states.
+`bun run dev:all` now includes the billing worker and passes the root application database configuration to controller processes. Alternatively run `bun run billing:worker -- --watch` continuously (one pass per minute). Pending site transactions and upgrades are reconciled during normal worker runs, so local tests do not require an inbound webhook tunnel. Full reconciliation runs daily to recover missed lifecycle events. Webhooks remain the prompt update mechanism for production renewals, cancellation and overdue states.
 
 Open Admin → Payments → Billing processing status (`/admin/billing-status`) for worker completion, queued/failed events, uncertain outcomes, paid provisioning, pending resource changes and grace-period counts. Authenticated GET `/api/internal/billing` returns health; configure your deployment monitor to alert on non-200 responses. POST runs processing. Both require `Authorization: Bearer <BILLING_WORKER_SECRET>`. A random secret has been configured in the local ignored .env. Production scheduling and external alert delivery must be configured on the deployment platform; the repository cannot install those without a deployment target.
 
-When a public HTTPS URL is available, run `npm run billing:webhook -- https://your-app.example`. This creates/updates the explicitly configured Paddle notification destination and writes its signing secret into .env without printing it. Restart the application afterward. The API key needs notification-setting read/write permissions in addition to billing permissions. Localhost cannot receive inbound Paddle notifications; use a tunnel URL or the deployed app URL. Sandbox and live destinations and secrets must remain separate.
+When a public HTTPS URL is available, run `bun run billing:webhook -- https://your-app.example`. This creates/updates the explicitly configured Paddle notification destination and writes its signing secret into .env without printing it. Restart the application afterward. The API key needs notification-setting read/write permissions in addition to billing permissions. Localhost cannot receive inbound Paddle notifications; use a tunnel URL or the deployed app URL. Sandbox and live destinations and secrets must remain separate.
 
-The opt-in `npm run test:paddle:site:sandbox -- setup` creates a disposable local customer and sandbox catalog, then prints its local payment page. Complete that page with Paddle's published sandbox test card. `status` verifies the resulting site and subscription; `upgrade` previews and commits a sandbox upgrade for that exact fixture; `cancel` tests cancellation-driven deactivation; `cleanup` cancels its subscription, queues deletion of its test site and archives only its test catalog. The fixture is stored with restricted permissions in /tmp/unityalgo-site-billing-sandbox.json. Audit records are retained. It refuses live configuration.
+The opt-in `bun run test:paddle:site:sandbox -- setup` creates a disposable local customer and sandbox catalog, then prints its local payment page. Complete that page with Paddle's published sandbox test card. `status` verifies the resulting site and subscription; `upgrade` previews and commits a sandbox upgrade for that exact fixture; `cancel` tests cancellation-driven deactivation; `cleanup` cancels its subscription, queues deletion of its test site and archives only its test catalog. The fixture is stored with restricted permissions in /tmp/unityalgo-site-billing-sandbox.json. Audit records are retained. It refuses live configuration.
 
 
 ## Diagnosing payment startup failures
@@ -130,7 +130,7 @@ Expected checkout conditions (such as another pending checkout) are returned as 
 
 **Known limit:** paid apps cannot be picked in the create-site wizard yet. The wizard lists free apps, and a paid app is added from the site afterwards using the flow above. Bundling a paid app into the first checkout needs a multi-item checkout and is a separate piece of work.
 
-**Compatibility.** `AppCatalog.minPlanId` names the lowest plan that supports an app (admin: Apps, Works on plans from). Every plan at or above it in the same product, by plan sort order, can use the app; empty means every plan. It is enforced on the server when ordering a site, when installing, and when downgrading (a plan that cannot run an installed app is refused and the apps are named). Customers see compatible apps on each plan card and on their subscription, and an app that needs a higher plan offers an upgrade straight to that plan. Run `npm run db:migrate` to add the column; until an app is given a minimum nothing changes.
+**Compatibility.** `AppCatalog.minPlanId` names the lowest plan that supports an app (admin: Apps, Works on plans from). Every plan at or above it in the same product, by plan sort order, can use the app; empty means every plan. It is enforced on the server when ordering a site, when installing, and when downgrading (a plan that cannot run an installed app is refused and the apps are named). Customers see compatible apps on each plan card and on their subscription, and an app that needs a higher plan offers an upgrade straight to that plan. Run `bun run db:migrate` to add the column; until an app is given a minimum nothing changes.
 
 ## Application type: Module or Application
 
@@ -148,7 +148,7 @@ How the pieces fit:
 
 **Behaviour to be aware of:** as specified, the logic clears all domain restrictions and then assigns the chosen modules to the active `Subscription` domain. Frappe treats a module with no restriction as visible, so this does not hide modules that are not listed. If the goal is to show only the listed modules, unlisted modules would also have to be restricted to a domain that is not active; that is a one-line change in `DOMAIN_SCRIPT` once decided.
 
-Run `npm run db:migrate` (migration `0016_application_type`) before restarting.
+Run `bun run db:migrate` (migration `0016_application_type`) before restarting.
 
 ## Plan restrictions (modules and roles per plan)
 
@@ -163,7 +163,7 @@ Each plan has an optional **Metadata** JSON (Admin, Plans). Its `restrictions` o
 - Both steps run only when the plan lists something, so a plan without `restrictions` changes nothing. The saved metadata is validated when the admin saves it; keys other than `restrictions` are stored as they are.
 - The restrictions are read when the site setup is saved (before payment) and sent to the controller as `modules` and `roles`. A plan change on an existing site does not re-apply them.
 
-Run `npm run db:migrate` (migration `0017_plan_metadata`) before restarting.
+Run `bun run db:migrate` (migration `0017_plan_metadata`) before restarting.
 
 ### Access site and database servers
 

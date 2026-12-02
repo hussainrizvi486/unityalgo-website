@@ -13,8 +13,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="site-footer bg-primary text-primary-foreground py-12">
-      <div className="site-container site-gutters">
+    <footer className="site-footer bg-primary text-primary-foreground px-(--site-gutter) py-12">
+      <div className="site-container">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-gap-xl mb-5">
           {/* Company Info */}
           <div className="md:col-span-2">

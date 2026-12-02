@@ -2,9 +2,10 @@ import { Header } from '@/components/layouts/header';
 import { Footer } from '@/components/layouts/footer';
 
 import { HeroSection } from '@/components/website/hero-section';
-import { HowWeBuildSection } from '@/components/website/how-we-build-section';
-// import { Services } from '@/components/website/services-section';
-import { AlgoSuiteIndustries } from '@/components/website/algosuite-industries';
+import { AlgoSuiteModules } from '@/components/website/algosuite-modules';
+import { AlgoSuiteStart } from '@/components/website/algosuite-start';
+import { AlgoSuiteWhy } from '@/components/website/algosuite-why';
+import { AlgoSuiteCta } from '@/components/website/algosuite-cta';
 import { Contact } from '@/components/website/contact-section';
 
 import { Toaster } from 'react-hot-toast';
@@ -17,10 +18,10 @@ export default function Index() {
             <Header />
             <main>
                 <HeroSection />
-                {/* <Services /> */}
-                <AlgoSuiteIndustries home />
-                {/* <PlansSection /> */}
-                <HowWeBuildSection />
+                <AlgoSuiteStart />
+                <AlgoSuiteModules />
+                <AlgoSuiteWhy />
+                <AlgoSuiteCta />
                 <Contact />
             </main>
             <Footer />

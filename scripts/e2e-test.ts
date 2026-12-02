@@ -275,7 +275,7 @@ async function main() {
         orderBy: [asc(schema.plan.productId), asc(schema.plan.sortOrder)],
     });
     if (!plan) {
-        info('no purchasable plan seeded — run `npm run seed:plans` first. Skipping purchase flow.');
+        info('no purchasable plan seeded — run `bun run seed:plans` first. Skipping purchase flow.');
     } else {
         const [subscription] = await db.insert(schema.subscription).values({
                 userId: customer.id,
@@ -477,7 +477,7 @@ async function main() {
     // ============================================================ admin flow
     section('Admin panel');
     if (!adminUser) {
-        info('no ADMIN user — skipping. Create one with `npm run admin:create`.');
+        info('no ADMIN user — skipping. Create one with `bun run admin:create`.');
     } else {
         const adminCookie = `unityalgo_admin_session=${await mintAdminSession(adminUser.email)}`;
 

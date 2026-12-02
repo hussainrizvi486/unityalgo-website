@@ -12,11 +12,10 @@ const icons = {
 
 export function AlgoSuiteIndustries({ home = false }: { home?: boolean }) {
     return (
-        <section id="industries" aria-labelledby="industries-title" className="site-section border-y border-border bg-muted">
+        <section id="industries" aria-labelledby="industries-title" className="border-t border-border px-page py-section">
             <div className="site-container grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
                 <div>
-                    <p className="text-xs font-semibold uppercase tracking-eyebrow text-logo-primary">AlgoSuite ERP</p>
-                    <h2 id="industries-title" className="mt-2 text-3xl tracking-tight md:text-4xl">ERP modules by industry</h2>
+                    <h2 id="industries-title" className="text-3xl tracking-tight md:text-4xl">ERP modules by industry</h2>
                     <p className="mt-3 max-w-md leading-relaxed text-foreground/70">
                         See how a sale, shipment, production batch or client payment moves through the modules your team uses each day.
                     </p>
@@ -32,7 +31,9 @@ export function AlgoSuiteIndustries({ home = false }: { home?: boolean }) {
                         return (
                             <li key={slug}>
                                 <Link href={industryPath(slug)} className="group flex items-center gap-3 rounded-sm py-3 hover:bg-card focus-visible:outline-2">
-                                    <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-card text-logo-primary"><Icon className="size-5" /></span>
+                                    <span className="text-logo-primary">
+                                        <Icon className="size-8" />
+                                    </span>
                                     <span className="min-w-0 flex-1">
                                         <span className="block font-semibold">{name}</span>
                                         <span className="block text-sm text-foreground/70">{topics}</span>

@@ -302,7 +302,7 @@ Alembic side (snake_case): `tenants`, `server_nodes`, `deployments`,
 `tenant_migrations`, `database_connections`, `database_clusters`.
 `tenants.user_id → "User"(id)`, `tenants.subscription_id → "Subscription"(id)`.
 
-**Migrations are generated.** `npm run db:generate` diffs `db/schema.ts` against the last snapshot; `npm run db:migrate` applies them (`npm run db:baseline` first on a database that predates Drizzle). The migrations Prisma ran before the move are archived in
+**Migrations are generated.** `bun run db:generate` diffs `db/schema.ts` against the last snapshot; `bun run db:migrate` applies them (`bun run db:baseline` first on a database that predates Drizzle). The migrations Prisma ran before the move are archived in
 `db/legacy-prisma-migrations/`.
 
 ---
@@ -419,9 +419,9 @@ performance pass (landing images 3.42 MB → 0.04 MB; mobile landing JS
 ## 12. Verification: how to check your work
 
 ```bash
-npx tsc --noEmit                                  # must be clean
-npm run lint                                      # 0 errors; 4 known warnings
-BASE_URL=http://localhost:3000 npx tsx scripts/e2e-test.ts
+bunx tsc --noEmit                                  # must be clean
+bun run lint                                      # 0 errors; 4 known warnings
+BASE_URL=http://localhost:3000 bun scripts/e2e-test.ts
 ```
 
 `scripts/e2e-test.ts` is the real safety net: routing/auth gates, cross-role
@@ -440,9 +440,9 @@ auth, and the schema-ownership guard. It namespaces everything it creates with
 
 ### Admin accounts
 ```bash
-npm run admin:list
-npm run admin:create -- <email> <password> "<name>"
-npm run admin:delete -- <email>
+bun run admin:list
+bun run admin:create -- <email> <password> "<name>"
+bun run admin:delete -- <email>
 ```
 Create a throwaway admin for browser testing and **delete it afterwards**.
 Do not guess the real admin's password.

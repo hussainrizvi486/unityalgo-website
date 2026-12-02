@@ -14,7 +14,7 @@ const hash = createHash('sha256').update(readFileSync(new URL(`${baseline.tag}.s
 
 const { rows: existing } = await db.execute<{ present: boolean }>(sql`SELECT to_regclass('public."User"') IS NOT NULL AS present`);
 if (!existing[0]?.present) {
-    console.log('No website tables yet: nothing to baseline. Run `npm run db:migrate` to create them.');
+    console.log('No website tables yet: nothing to baseline. Run `bun run db:migrate` to create them.');
 } else {
     await db.execute(sql`CREATE SCHEMA IF NOT EXISTS drizzle`);
     await db.execute(sql`CREATE TABLE IF NOT EXISTS drizzle.__drizzle_migrations (id SERIAL PRIMARY KEY, hash text NOT NULL, created_at bigint)`);

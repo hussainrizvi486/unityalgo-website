@@ -6,7 +6,7 @@ const SECRET = new TextEncoder().encode(process.env.SESSION_SECRET);
 
 const targets = process.argv.slice(2);
 if (targets.length === 0) {
-    console.error('usage: tsx scripts/check-pages.ts <path>[::expected text] ...');
+    console.error('usage: bun scripts/check-pages.ts <path>[::expected text] ...');
     process.exit(2);
 }
 

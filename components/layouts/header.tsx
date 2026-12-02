@@ -144,12 +144,12 @@ export function Header() {
   return (
     <>
       <header
-        className={`site-header-layer fixed top-0 left-0 right-0 transition-all duration-500 ease-in-out border-b ${isScrolled
+        className={`site-header-layer fixed top-0 left-0 right-0 transition-all duration-500 ease-in-out border-b px-(--site-gutter) ${isScrolled
           ? 'bg-card/40 backdrop-blur-xl border-primary-foreground/20 shadow-sm'
           : 'bg-transparent border-transparent'
           }`}
       >
-        <div className="site-container site-gutters">
+        <div className="site-container">
           <div className={`flex items-center justify-between transition-[height] duration-500 ${isScrolled ? 'h-[calc(var(--header-h)*0.8)]' : 'h-header'}`}>
             <div className="shrink-0 flex items-center">
               <Logo />

@@ -17,22 +17,20 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: '20' # Matches standard Next.js 14/15 requirements
-          cache: 'npm'
+          bun-version: latest
 
       - name: Install Dependencies
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       - name: Check Code Quality (Optional)
         run: |
-          npm run lint --if-present
-          npm test --if-present
+          bun run lint
 
       - name: Run Next.js Build Test
-        run: npm run build
+        run: bun run build
         env:
           NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
 
@@ -64,16 +62,16 @@ jobs:
             git reset --hard origin/production
 
             echo "==> Installing dependencies"
-            npm ci
+            bun install --frozen-lockfile
 
             echo "==> Running migrations"
             # An existing database that predates Drizzle has its baseline recorded first (a no-op on a fresh
             # one, and once done); then anything newer is applied.
-            npm run db:baseline
-            npm run db:migrate
+            bun run db:baseline
+            bun run db:migrate
 
             echo "==> Building Next.js"
-            npm run build
+            bun run build
 
             echo "==> Restarting application"
             pm2 reload nextjs-app --update-env

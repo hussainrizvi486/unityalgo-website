@@ -50,12 +50,9 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden site-section-spacing">
+    <section id="contact" className="relative overflow-hidden px-page site-section-spacing border-t border-border">
 
-      <div className="absolute top-0 right-0 w-150 h-150 bg-primary/5 rounded-full blur-3xl pointer-events-none translate-x-1/3 -translate-y-1/3" />
-      <div className="absolute bottom-0 left-0 w-100 h-100 bg-border/20 rounded-full blur-3xl pointer-events-none -translate-x-1/3 translate-y-1/3" />
-
-      <div className="site-container relative z-10 site-gutters">
+      <div className="site-container relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
 
           <div className="mt-8">
@@ -66,14 +63,10 @@ export function Contact() {
             >
               {}
               <h2 className="text-4xl md:text-5xl tracking-tight mb-6">
-                Great things start when we build together.
+                See AlgoSuite on your own numbers.
               </h2>
               <p className="text-base text-foreground/70 mb-12 max-w-lg leading-relaxed">
-                Have an idea you’re excited about? We’re here to help transform your vision into something meaningful, impactful, and built to last. From shaping the initial concept and defining the right strategy to bringing every detail to life, we work closely with you throughout the entire journey. Our goal is to turn great ideas into thoughtful, high-quality solutions that not only meet your expectations but create lasting value and make a real difference.
-
-
-
-
+                Tell us about your business and which modules you need. We will walk you through AlgoSuite using your own workflow, and set up a free trial when you are ready.
               </p>
 
               <div className="">
@@ -100,8 +93,8 @@ export function Contact() {
           >
             <form onSubmit={handleSubmit} className="space-y-gap-xl">
              <div>
-               <div className="font-bold text-lg">Let’s Stay in Touch</div>
-               <div className="text-sm text-foreground/70">Share your details below and we’ll reach out to you shortly.</div>
+               <div className="font-bold text-lg">Talk to the AlgoSuite team</div>
+               <div className="text-sm text-foreground/70">Leave your details and we will reply shortly.</div>
              </div>
               <div className="grid md:grid-cols-2 gap-gap-lg">
                 <div className="relative mt-6">

@@ -5,10 +5,10 @@ import { closeDb, db, one, schema } from '../lib/db';
 
 function usage(): never {
   console.log(`Usage:
-  npm run admin:create -- <email> <password> [name]
-  npm run admin:set-password -- <email> <new-password>
-  npm run admin:list
-  npm run admin:delete -- <email>`);
+  bun run admin:create -- <email> <password> [name]
+  bun run admin:set-password -- <email> <new-password>
+  bun run admin:list
+  bun run admin:delete -- <email>`);
   process.exit(1);
 }
 

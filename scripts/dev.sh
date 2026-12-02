@@ -2,7 +2,7 @@
 #
 # Start every process the platform needs for local development.
 #
-#   npm run dev:all
+#   bun run dev:all
 #
 # The platform is not a single server: the Next.js app, the Python controller
 # API, its Celery worker, billing worker and WebSocket terminal are separate
@@ -46,7 +46,7 @@ run() {
         done
         [[ -e $STOP_FLAG ]] && exit 0
         printf '\n%s[dev]%s %s exited — the rest are still running.\n' "$RED" "$RESET" "$name"
-        printf '      Fix the error above, then restart everything (Ctrl-C, then npm run dev:all).\n\n'
+        printf '      Fix the error above, then restart everything (Ctrl-C, then bun run dev:all).\n\n'
     ) &
     PIDS+=($!)
 }
@@ -107,14 +107,14 @@ fi
 # --- start --------------------------------------------------------------
 log "starting next(:3000) controller(:8000) terminal(:8765)$([[ $REDIS_OK == 1 ]] && printf ' worker beat')"
 
-run "next"       "$BLUE"    npx next dev
-run "controller" "$GREEN"   node scripts/controller-local.mjs main.py serve
-run "terminal"   "$MAGENTA" node scripts/controller-local.mjs ws_terminal_main.py
-[[ $REDIS_OK == 1 ]] && run "worker" "$YELLOW" node scripts/controller-local.mjs main.py worker
-run "billing" "$GREEN" npm run billing:worker -- --watch
+run "next"       "$BLUE"    bun --bun next dev
+run "controller" "$GREEN"   bun scripts/controller-local.mjs main.py serve
+run "terminal"   "$MAGENTA" bun scripts/controller-local.mjs ws_terminal_main.py
+[[ $REDIS_OK == 1 ]] && run "worker" "$YELLOW" bun scripts/controller-local.mjs main.py worker
+run "billing" "$GREEN" bun run billing:worker -- --watch
 # Beat is what fires the periodic jobs: scheduled site backups, the seat/storage audit and the health sweep.
 # Exactly one scheduler may run, so it is started here and nowhere else.
-[[ $REDIS_OK == 1 ]] && run "beat"   "$RED"    node scripts/controller-local.mjs main.py beat
+[[ $REDIS_OK == 1 ]] && run "beat"   "$RED"    bun scripts/controller-local.mjs main.py beat
 
 log "Ctrl-C to stop all of them"
 wait
